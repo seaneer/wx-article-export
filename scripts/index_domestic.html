@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>微信公众平台扫码登录</title>
+</head>
+<body style="margin:0;background:#f2f2f2;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;text-align:center;color:#222">
+<div style="padding:28px 16px">
+  <h3 style="margin:0 0 6px">微信公众平台扫码登录</h3>
+  <p style="color:#666;font-size:14px;margin:0 0 18px">请 <b>长按下方二维码</b> → 选择「识别图中二维码」→ 在微信中点击「确认登录」</p>
+  <img id="qr" src="wx_qr.png" alt="二维码"
+       style="width:280px;height:280px;border:1px solid #e0e0e0;background:#fff;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.08)">
+  <p style="color:#999;font-size:12px;margin-top:14px" id="ts">加载中…</p>
+  <p style="color:#bbb;font-size:11px;margin-top:4px">二维码每 15 秒自动刷新，请扫描当前显示的图片</p>
+</div>
+<script>
+function refresh(){
+  var t = Date.now();
+  var el = document.getElementById('qr');
+  el.src = 'wx_qr.png?t=' + t;
+  document.getElementById('ts').textContent = '更新于 ' + new Date().toLocaleTimeString();
+  setTimeout(refresh, 15000);
+}
+refresh();
+</script>
+</body>
+</html>

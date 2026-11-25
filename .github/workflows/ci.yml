@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Python syntax
+        run: python -m py_compile scripts/wx_scrape.py scripts/finish_scrape.py
+
+      - name: Shell syntax
+        run: bash -n scripts/wx_login.sh
+
+      - name: No session or article data tracked
+        run: |
+          set -e
+          if git ls-files | grep -E '^(wx_cookies\.txt|wx_status\.txt|wx_state\.json|wx_qr\.png|wx_login\.log|articles/|index\.md)$'; then
+            echo "Session or exported article files must not be committed." >&2
+            exit 1
+          fi
+          echo "clean"
+
+      - name: No private absolute paths
+        run: |
+          set -e
+          if grep -RInE '/c/Users/[^/]+|C:\\Users\\[^\\]+' --include='*.md' --include='*.py' --include='*.sh' .; then
+            echo "Found a hardcoded Windows user path." >&2
+            exit 1
+          fi
+          echo "clean"

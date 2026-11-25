@@ -1,0 +1,83 @@
+name: Bug report
+description: Report a login, scrape, conversion or documentation problem
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Do not paste cookies, QR codes, `wx_status.txt`,
+        account IDs, backend screenshots, or full article exports.** Redact
+        titles and body text.
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      description: Release tag or `git rev-parse --short HEAD`
+      placeholder: 0.1.0 / a1b2c3d
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows (Git Bash)
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: 3.11.9
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Which step fails?
+      options:
+        - CloudBase QR page
+        - Scan / login
+        - Cookie handoff to scripts/
+        - Enumerating published articles
+        - Fetching article page
+        - HTML to Markdown conversion
+        - Index generation
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or prompt
+      description: Remove cookies, tokens, account IDs and personal paths.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+      description: Error text, exit code, file count. Redact article content.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed cookies, QR codes, account IDs and article text.
+          required: true
+        - label: I read docs/TROUBLESHOOTING.md first.
+          required: true
+        - label: This is not a request to export someone else's account without authorization.
+          required: true
