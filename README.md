@@ -39,15 +39,9 @@ flowchart LR
 
 <sub>Architecture is rendered from Markdown (Mermaid), so it does not depend on an image CDN.</sub>
 
-## Why this exists
+## Overview
 
-I have changed laptops a few times. Some drafts and published articles were never
-archived locally. When I needed an old piece, the only reliable copy was the
-WeChat Official Account backend — page after page, with formatting that does not
-survive copy-paste.
-
-This skill turns that backend history into plain Markdown files with a stable
-index, so it can live in a Git repo, an Obsidian vault, or a RAG pipeline.
+Exports all published articles from a WeChat Official Account into local Markdown with a stable index, ready for Git, Obsidian, or RAG.
 
 ## What it does
 
